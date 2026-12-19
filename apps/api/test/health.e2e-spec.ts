@@ -49,4 +49,4 @@ describe('GET /api/v1/health', () => {
     expect(body.service).toBe('caseflow-api');
     expect(body).toHaveProperty('timestamp');
   });
-}); 9
+});

@@ -5,8 +5,13 @@ WORKDIR /app
 RUN corepack enable
 
 COPY package.json pnpm-workspace.yaml tsconfig.json ./
+COPY pnpm-lock.yaml* ./
 COPY apps ./apps
+COPY packages ./packages
 
 RUN pnpm install
+
+# Если @tcac/db использует Prisma:
+RUN pnpm --filter @tcac/db exec prisma generate
 
 CMD ["pnpm", "dev"]
