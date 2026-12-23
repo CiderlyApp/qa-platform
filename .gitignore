@@ -1,5 +1,2 @@
-# Зависимости
-/node_modules/
-
-.env.dev
-
+node_modules/
+*.tsbuildinfo
