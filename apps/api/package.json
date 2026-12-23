@@ -12,12 +12,14 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@tcac/contracts": "workspace:*",
-    "@tcac/shared": "workspace:*",
-    "@tcac/db": "workspace:*",
     "@nestjs/common": "^11.0.0",
     "@nestjs/core": "^11.0.0",
     "@nestjs/platform-fastify": "^11.0.0",
+    "@tcac/case-schema": "workspace:^",
+    "@tcac/contracts": "workspace:*",
+    "@tcac/db": "workspace:*",
+    "@tcac/domain": "workspace:^",
+    "@tcac/shared": "workspace:*",
     "fastify": "^5.4.0"
   },
   "devDependencies": {
