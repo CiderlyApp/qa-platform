@@ -185,7 +185,7 @@ export class RunsService {
   public async cancel(organizationId: string, runId: string) {
     await this.get(organizationId, runId);
     try {
-      return await this.domain.changeStatus(runId, 'cancelled');
+      return await this.domain.changeStatus(runId, 'CANCELLED' as never);
     } catch (err) {
       throw mapDomainError(err);
     }
