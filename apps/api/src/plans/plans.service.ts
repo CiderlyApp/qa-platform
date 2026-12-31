@@ -1,6 +1,6 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { z } from 'zod';
-import type { PrismaClient } from '@tcac/db';
+import { PrismaClient } from '@tcac/db';
 
 export const createPlanSchema = z.object({
   name: z.string().min(1),
@@ -13,7 +13,7 @@ export const createPlanSchema = z.object({
  */
 @Injectable()
 export class PlansService {
-  constructor(private readonly prisma: PrismaClient) {}
+  constructor(@Inject(PrismaClient) private readonly prisma: PrismaClient) {}
 
   private async assertProject(organizationId: string, projectId: string) {
     const project = await this.prisma.project.findFirst({

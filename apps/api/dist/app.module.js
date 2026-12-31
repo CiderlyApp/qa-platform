@@ -5,6 +5,12 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
 import { Module } from '@nestjs/common';
+import { PrismaModule } from './prisma/prisma.module.js';
+import { AuthModule } from './auth/auth.module.js';
+import { ProjectsModule } from './projects/projects.module.js';
+import { CasesModule } from './cases/cases.module.js';
+import { PlansModule } from './plans/plans.module.js';
+import { RunsModule } from './runs/runs.module.js';
 import { HealthModule } from './health/health.module.js';
 /**
  * Корневой модуль QA Platform API.
@@ -15,7 +21,16 @@ let AppModule = class AppModule {
 };
 AppModule = __decorate([
     Module({
-        imports: [HealthModule],
+        imports: [
+            PrismaModule,
+            AuthModule,
+            ProjectsModule,
+            CasesModule,
+            PlansModule,
+            RunsModule,
+            HealthModule,
+        ],
     })
 ], AppModule);
 export { AppModule };
+//# sourceMappingURL=app.module.js.map

@@ -1,7 +1,7 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { compare, hash } from 'bcryptjs';
-import type { PrismaClient } from '@tcac/db';
+import { PrismaClient } from '@tcac/db';
 import type { AuthUser } from '../common/auth/jwt-auth.guard.js';
 
 export interface RegisterInput {
@@ -27,7 +27,7 @@ export interface AuthResult {
 @Injectable()
 export class AuthService {
   constructor(
-    private readonly prisma: PrismaClient,
+    @Inject(PrismaClient) private readonly prisma: PrismaClient,
     private readonly jwt: JwtService,
   ) {}
 

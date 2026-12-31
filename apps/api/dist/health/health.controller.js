@@ -9,18 +9,19 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { Controller, Get } from '@nestjs/common';
 /**
- * HTTP API для проверки состояния сервиса.
+ * Контроллер проверки жизнеспособности (liveness probe).
  */
 let HealthController = class HealthController {
     /**
-     * Возвращает текущее состояние API.
+     * Возвращает статус готовности API.
      *
-     * @returns Состояние сервиса.
+     * @returns HealthStatusResponse контракт
      */
     getHealth() {
         return {
             status: 'ok',
-            service: 'qa-platform-api',
+            service: 'caseflow-api',
+            timestamp: new Date().toISOString(),
         };
     }
 };
@@ -34,3 +35,4 @@ HealthController = __decorate([
     Controller('health')
 ], HealthController);
 export { HealthController };
+//# sourceMappingURL=health.controller.js.map

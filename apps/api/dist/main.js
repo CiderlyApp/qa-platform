@@ -18,3 +18,4 @@ const start = async () => {
     }
 };
 await start();
+//# sourceMappingURL=main.js.map
