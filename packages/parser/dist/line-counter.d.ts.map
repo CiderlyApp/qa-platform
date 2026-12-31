@@ -1,0 +1,1 @@
+{"version":3,"file":"line-counter.d.ts","sourceRoot":"","sources":["../src/line-counter.ts"],"names":[],"mappings":"AAAA;;;GAGG;AACH,qBAAa,WAAW;IACtB,OAAO,CAAC,QAAQ,CAAC,UAAU,CAAiB;gBAEhC,OAAO,EAAE,MAAM;IAQ3B;;OAEG;IACI,aAAa,CAAC,MAAM,EAAE,MAAM,GAAG,MAAM;CAoB7C"}

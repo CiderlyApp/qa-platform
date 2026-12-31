@@ -1,7 +1,8 @@
-import { HttpException, HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
+import { HttpException, Inject, HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
 import { z } from 'zod';
 import { RunService } from '@tcac/domain';
-import type { PrismaClient, ExecutionItemStatus } from '@tcac/db';
+import { PrismaClient } from '@tcac/db';
+import type { ExecutionItemStatus } from '@tcac/db';
 
 export const createRunSchema = z.object({
   name: z.string().min(1),
@@ -48,7 +49,7 @@ type ContractRunStatus =
 export class RunsService {
   private readonly domain: RunService;
 
-  constructor(private readonly prisma: PrismaClient) {
+  constructor(@Inject(PrismaClient) private readonly prisma: PrismaClient) {
     this.domain = new RunService(prisma);
   }
 

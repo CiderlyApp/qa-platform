@@ -1,7 +1,7 @@
-import { HttpException, HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
+import { HttpException, Inject, HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
 import { z } from 'zod';
 import { CaseService } from '@tcac/domain';
-import type { PrismaClient } from '@tcac/db';
+import { PrismaClient } from '@tcac/db';
 import { computeContentHash } from '../common/util.js';
 
 const stepsSchema = z.array(
@@ -38,7 +38,7 @@ export const updateCaseSchema = createCaseSchema
 export class CasesService {
   private readonly domain: CaseService;
 
-  constructor(private readonly prisma: PrismaClient) {
+  constructor(@Inject(PrismaClient) private readonly prisma: PrismaClient) {
     this.domain = new CaseService(prisma);
   }
 

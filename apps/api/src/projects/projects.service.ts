@@ -1,10 +1,11 @@
 import {
   ConflictException,
+  Inject,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import { z } from 'zod';
-import type { PrismaClient } from '@tcac/db';
+import { PrismaClient } from '@tcac/db';
 
 export const createProjectSchema = z.object({
   key: z.string().min(1).max(20),
@@ -19,7 +20,7 @@ export const updateProjectSchema = createProjectSchema.partial();
  */
 @Injectable()
 export class ProjectsService {
-  constructor(private readonly prisma: PrismaClient) {}
+  constructor(@Inject(PrismaClient) private readonly prisma: PrismaClient) {}
 
   public list(organizationId: string) {
     return this.prisma.project.findMany({
